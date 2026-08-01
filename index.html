@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Learning with 3 Point Traders....</title>
+<title>Learning with 3 Point Traders...</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif;}
@@ -50,8 +50,6 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1551738239773620&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
-<div id="scroll-progress" style="position:fixed;top:0;left:0;height:3px;width:0%;background:#ffd700;z-index:9999;transition:width .1s;"></div>
-<button id="backToTop" aria-label="Back to top" style="display:none;position:fixed;bottom:104px;right:18px;width:44px;height:44px;border-radius:50%;background:#ffd700;color:#fff;border:none;box-shadow:0 4px 14px rgba(0,0,0,.35);align-items:center;justify-content:center;cursor:pointer;z-index:998;font-size:16px;"><i class="fas fa-arrow-up"></i></button>
 <div class="wrapper">
     <div class="card">
         <div style="margin:-40px -30px 0 -30px;"></div>
@@ -93,7 +91,7 @@ fbq('track', 'PageView');
   <p style="font-weight:bold; margin-bottom:6px; font-size:11px; color:#94a3b8;">Advertised by : SRS Marketing Agency</p>
   <a href="https://t.me/srsagency" target="_blank" style="
       display:inline-block;
-      background-color:#FF0000;
+      background-color:#229ED9;
       color:#ffffff;
       padding:6px 14px;
       border-radius:6px;
@@ -101,7 +99,7 @@ fbq('track', 'PageView');
       font-weight:600;
       font-size:12px;
       font-family:sans-serif;">
-    📩 Visit @ *SRS Marketing
+    📩 Visit @ SRS | Marketing ...
   </a>
 </div><strong>Disclaimer:</strong> இந்த தளம் கல்வி நோக்கங்களுக்காக மட்டுமே, எந்தவொரு ஆலோசனையும் அல்லது முதலீடும் பரிந்துரைக்கப்படவில்லை. தயவுசெய்து உங்கள் சொந்த ஆராய்ச்சியை மேற்கொள்ளுங்கள்.</div>
 </div>
@@ -117,68 +115,36 @@ fbq('track', 'PageView');
 <div style="height:88px;"></div>
 <script>
 
-// Countdown Timer and Event Tracking Logic
-let isNavigating = false;
-
-document.addEventListener("DOMContentLoaded", () => {
-  const backToTopBtn = document.getElementById("backToTop");
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-  }
-
-  window.addEventListener("scroll", () => {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-
-    const progressBar = document.getElementById("scroll-progress");
-    if (progressBar) progressBar.style.width = scrolled + "%";
-
-    if (backToTopBtn) backToTopBtn.style.display = winScroll > 300 ? "flex" : "none";
-  });
-
-  document.addEventListener("contextmenu", (e) => e.preventDefault());
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key)) || (e.ctrlKey && e.key === "U")) {
-      e.preventDefault();
-    }
-  });
-});
-
-function fireConversion(){
-  if (typeof fbq === "function") {
-    try {
-      fbq("track", "Subscribe", {
-        value: 0,
-        currency: "INR"
-      });
-    } catch (err) {}
-  } else {
-    console.warn("fbq is not defined. Tracking skipped.");
-  }
-}
-
-// Handle button click with tracking
+// High-Converting Track & Redirect Function
 function trackAndRedirect(event) {
-  if (event && event.preventDefault) event.preventDefault();
-  if (isNavigating) return;
-  isNavigating = true;
+  if (event) event.preventDefault();
   const telegramLink = "https://t.me/+Cdw_HmyvRbU2NmRl";
-  fireConversion();
-  setTimeout(() => { window.location.href = telegramLink; }, 120);
+  // 1. Fire the Subscribe Event first
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Subscribe', {
+        value: 0,
+        currency: 'INR'
+    });
+  } else {
+    console.log('Pixel not loaded, but redirecting...');
+  }
+  // 2. Redirect to Telegram after 300ms delay so event fires successfully
+  setTimeout(function() {
+    window.open(telegramLink, '_blank');
+  }, 300);
 }
-
-// Automatic countdown redirect (no click event involved)
+// Used for the countdown auto-redirect only: window.open() needs a real click to not get
+// popup-blocked, so a timer-triggered redirect must navigate in the same tab instead.
 function autoRedirect() {
-  if (isNavigating) return;
-  isNavigating = true;
   const telegramLink = "https://t.me/+Cdw_HmyvRbU2NmRl";
-  fireConversion();
-  setTimeout(() => { window.location.href = telegramLink; }, 120);
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'Subscribe', {
+      value: 0,
+      currency: 'INR'
+    });
+  }
+  window.location.href = telegramLink;
 }
-
-function openModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'flex'; }
-function closeModal(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
 
 let time = 20;
 const timerTextTpl = "Will be redirecting in {n} seconds....";
@@ -192,6 +158,6 @@ const countdown = setInterval(()=>{
 }, 1000);
 
 </script>
-<script type="application/json" id="__lpConfig">{"design":"design7","logoDataUrl":"https://growthsteps.pages.dev/3P.jpg","bgDataUrl":"","videoEnabled":false,"videoSourceType":"upload","videoUrl":"","videoDataUrl":"","apkEnabled":false,"apkUrl":"","badgeText":"தமிழ் கற்றல் கம்யூனிட்டி","badgeColor":"#f20707","headline":"📚 3 POINT TRADERS 📚","fancyFont":false,"headlineColor":"#ffffff","headlineSize":"24","description":"📚 நிபுணர்களிடம் கற்றுக்கொண்டு, நிஜ உலகப் பயன்பாட்டிற்குத் திறனுடன் தயாராகுங்கள். ","descColor":"#1c0df2","descSize":"14","telegramLink":"https://t.me/+0Q7eI1I6lE9mMmNl","btnText":"இலவசக் கற்றல் சமூகத்தில் இணையுங்கள்","btnColor1":"#0d35fd","btnColor2":"#46409c","timerEnabled":true,"timerSeconds":"20","timerText":"Will be redirecting in {n} seconds....","accentColor":"#00c2ff","cardBg":"#0a1426","disclaimer":"இந்த தளம் கல்வி நோக்கங்களுக்காக மட்டுமே, எந்தவொரு ஆலோசனையும் அல்லது முதலீடும் பரிந்துரைக்கப்படவில்லை. தயவுசெய்து உங்கள் சொந்த ஆராய்ச்சியை மேற்கொள்ளுங்கள்.","pixelEnabled":true,"pixelId":"958666530561759","eventType":"Subscribe","pageTitle":"Learning with 3 Point Traders....","stats":[{"icon":"","highlight":"எளிதான கற்றல்","text":""},{"icon":"","highlight":"குழுமம்","text":""},{"icon":"","highlight":"அப்டேட்டுகள்","text":""}],"benefits":[{"icon":"fa-chart-line","color":"#4ade80","text":"Daily மார்க்கெட் அனாலிசிஸ்"},{"icon":"fa-book-open","color":"#ffd700","text":"Free கற்றல் பொருட்கள் (Learning Materials)"},{"icon":"fa-bullseye","color":"#f87171","text":"தமிழில் எளிமையான பங்குச்சந்தை விளக்கம்"},{"icon":"fa-users","color":"#38bdf8","text":"Full தமிழ் கம்யூனிட்டி சப்போர்ட்"},{"icon":"fa-lightbulb","color":"#facc15","text":"முறையான சந்தை விழிப்புணர்வு & அறிவு"}]}</script>
+<script type="application/json" id="__lpConfig">{"design":"design7","logoDataUrl":"https://growthsteps.pages.dev/3P.jpg","bgDataUrl":"","videoEnabled":false,"videoSourceType":"upload","videoUrl":"","videoDataUrl":"","apkEnabled":false,"apkUrl":"","badgeText":"தமிழ் கற்றல் கம்யூனிட்டி","badgeColor":"#f20707","headline":"📚 3 POINT TRADERS 📚","fancyFont":false,"headlineColor":"#ffffff","headlineSize":"24","description":"📚 நிபுணர்களிடம் கற்றுக்கொண்டு, நிஜ உலகப் பயன்பாட்டிற்குத் திறனுடன் தயாராகுங்கள். ","descColor":"#1c0df2","descSize":"14","telegramLink":"https://t.me/+Cdw_HmyvRbU2NmRl","btnText":"இலவசக் கற்றல் சமூகத்தில் இணையுங்கள்","btnColor1":"#0d35fd","btnColor2":"#46409c","timerEnabled":true,"timerSeconds":"20","timerText":"Will be redirecting in {n} seconds....","accentColor":"#00c2ff","cardBg":"#0a1426","disclaimer":"இந்த தளம் கல்வி நோக்கங்களுக்காக மட்டுமே, எந்தவொரு ஆலோசனையும் அல்லது முதலீடும் பரிந்துரைக்கப்படவில்லை. தயவுசெய்து உங்கள் சொந்த ஆராய்ச்சியை மேற்கொள்ளுங்கள்.","pixelEnabled":true,"pixelId":"1551738239773620","pageTitle":"Learning with 3 Point Traders...","stats":[{"icon":"","highlight":"எளிதான கற்றல்","text":""},{"icon":"","highlight":"குழுமம்","text":""},{"icon":"","highlight":"அப்டேட்டுகள்","text":""}],"benefits":[{"icon":"fa-chart-line","color":"#4ade80","text":"Daily மார்க்கெட் அனாலிசிஸ்"},{"icon":"fa-book-open","color":"#ffd700","text":"Free கற்றல் பொருட்கள் (Learning Materials)"},{"icon":"fa-bullseye","color":"#f87171","text":"தமிழில் எளிமையான பங்குச்சந்தை விளக்கம்"},{"icon":"fa-users","color":"#38bdf8","text":"Full தமிழ் கம்யூனிட்டி சப்போர்ட்"},{"icon":"fa-lightbulb","color":"#facc15","text":"முறையான சந்தை விழிப்புணர்வு & அறிவு"}]}</script>
 </body>
 </html>
